@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clean Notes</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>CleanNotes</span>
+      </div>
+
+      <button id="btnNewNote" class="btn btn-primary btn-block">+ New Note</button>
+
+      <nav class="nav-group">
+        <span class="nav-title">Views</span>
+        <button class="nav-item active" data-view="all">All Notes</button>
+        <button class="nav-item" data-view="pinned">📌 Pinned</button>
+        <button class="nav-item" data-view="archived">🗄️ Archive</button>
+      </nav>
+
+      <nav class="nav-group">
+        <span class="nav-title">Folders</span>
+        <div id="folderList" class="nav-list"></div>
+      </nav>
+
+      <nav class="nav-group">
+        <span class="nav-title">Tags</span>
+        <div id="tagList" class="tag-cloud"></div>
+      </nav>
+    </aside>
+
+    <!-- Note List Pane -->
+    <section class="notes-pane">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search notes... (Ctrl+F)" />
+      </div>
+      <div class="pane-header">
+        <h2 id="activeViewTitle">All Notes</h2>
+        <span id="noteCount" class="badge">0 notes</span>
+      </div>
+      <div id="notesContainer" class="notes-scroll"></div>
+    </section>
+
+    <!-- Editor Pane -->
+    <main class="editor-pane">
+      <div id="editorEmptyState" class="empty-state">
+        <p>Select a note from the list or create a new one to begin editing.</p>
+      </div>
+
+      <div id="editorWorkspace" class="editor-workspace hidden">
+        <div class="editor-topbar">
+          <div class="color-picker" id="colorPicker">
+            <button class="color-dot" data-color="#ffffff" style="background:#ffffff"></button>
+            <button class="color-dot" data-color="#fef3c7" style="background:#fef3c7"></button>
+            <button class="color-dot" data-color="#e0f2fe" style="background:#e0f2fe"></button>
+            <button class="color-dot" data-color="#dcfce7" style="background:#dcfce7"></button>
+            <button class="color-dot" data-color="#f3e8ff" style="background:#f3e8ff"></button>
+            <button class="color-dot" data-color="#fee2e2" style="background:#fee2e2"></button>
+          </div>
+          <div class="topbar-actions">
+            <button id="btnTogglePin" class="btn btn-sm btn-icon" title="Pin note">📌</button>
+            <button id="btnToggleArchive" class="btn btn-sm btn-icon" title="Archive note">🗄️</button>
+            <button id="btnTogglePreview" class="btn btn-sm">Markdown Preview</button>
+            <button id="btnDelete" class="btn btn-sm btn-danger">Delete</button>
+          </div>
+        </div>
+
+        <div class="editor-meta-row">
+          <input id="editorTitle" type="text" class="title-input" placeholder="Note title..." />
+          <input id="editorFolder" type="text" class="folder-input" placeholder="Folder" list="folderDatalist" />
+          <datalist id="folderDatalist"></datalist>
+        </div>
+
+        <div class="editor-tags-row">
+          <input id="editorTags" type="text" class="tags-input" placeholder="Tags separated by commas (e.g. work, ideas)" />
+          <span id="saveStatus" class="status-text">Saved</span>
+        </div>
+
+        <div class="editor-body-wrapper">
+          <textarea id="editorContent" class="editor-content" placeholder="Type your note here (Markdown supported)..."></textarea>
+          <div id="markdownPreview" class="markdown-preview hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
